@@ -53,6 +53,10 @@ function getProjectImages(folder: string): string[] {
 ========================================= */
 
 const projects = [
+  /* =======================================
+     PROJECT 01 — CORPORATE WEBSITE
+  ======================================= */
+
   {
     number: "01",
     category: "WEB DEVELOPMENT / CORPORATE WEBSITE",
@@ -88,6 +92,10 @@ const projects = [
       "A structured, responsive and accessible digital experience.",
   },
 
+  /* =======================================
+     PROJECT 02 — BUSINESS MANAGEMENT PORTAL
+  ======================================= */
+
   {
     number: "02",
     category: "INTERNAL PLATFORM / BUSINESS SYSTEM",
@@ -115,8 +123,8 @@ const projects = [
     githubUrl: "",
 
     demoCredentials: {
-      email: "",
-      password: "",
+      email: "mamonabdulla7@gmail.com",
+      password: "Skyhub@@@123@",
     },
 
     context:
@@ -128,6 +136,10 @@ const projects = [
     outcome:
       "A structured foundation for managing business workflows.",
   },
+
+  /* =======================================
+     PROJECT 03 — FULL-STACK APPLICATIONS
+  ======================================= */
 
   {
     number: "03",
@@ -152,10 +164,17 @@ const projects = [
 
     imageFolder: "full-stack",
 
+    /* Add Full-Stack Application Links */
+
     liveUrl: "",
     githubUrl: "",
 
-    demoCredentials: null,
+    /* Add Full-Stack Demo Credentials */
+
+    demoCredentials: {
+      email: "",
+      password: "",
+    },
 
     context:
       "End-to-end application development focused on practical problems.",
@@ -214,6 +233,12 @@ export default function Projects() {
               project.imageFolder
             );
 
+            const isDemoReady = Boolean(
+              project.liveUrl &&
+              project.demoCredentials?.email &&
+              project.demoCredentials?.password
+            );
+
             return (
               <article
                 className="projects__card"
@@ -222,7 +247,9 @@ export default function Projects() {
 
                 <div className="projects__main">
 
-                  {/* Left Side — Project Preview */}
+                  {/* =================================
+                      LEFT SIDE — PROJECT PREVIEW
+                  ================================= */}
 
                   <div
                     className={`projects__visual projects__visual--${project.theme}`}
@@ -261,7 +288,9 @@ export default function Projects() {
 
                   </div>
 
-                  {/* Right Side — Project Information */}
+                  {/* =================================
+                      RIGHT SIDE — PROJECT INFORMATION
+                  ================================= */}
 
                   <div className="projects__details">
 
@@ -298,23 +327,23 @@ export default function Projects() {
 
                     </div>
 
-                    {/* Project Links */}
+                    {/* Standard Project Links */}
 
-                    {(project.liveUrl ||
+                    {((project.liveUrl &&
+                      !project.demoCredentials) ||
                       project.githubUrl) && (
                       <div className="projects__links">
 
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {project.number === "02"
-                              ? "Visit Live Demo / Admin Login ↗"
-                              : "Live website ↗"}
-                          </a>
-                        )}
+                        {project.liveUrl &&
+                          !project.demoCredentials && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Live website ↗
+                            </a>
+                          )}
 
                         {project.githubUrl && (
                           <a
@@ -329,61 +358,350 @@ export default function Projects() {
                       </div>
                     )}
 
-                    {/* Demo Credentials */}
+                    {/* =================================
+                        PREMIUM DEMO ACCESS CARD
+                    ================================= */}
 
                     {project.demoCredentials && (
-                      <div className="projects__credentials">
+                      <div className="demo-access">
 
-                        <p className="projects__stack-label">
-                          DEMO CREDENTIALS
-                        </p>
+                        {/* Card Header */}
 
-                        <div className="projects__credential-item">
-                          <span>Email</span>
-                          <span>
-                            {project.demoCredentials.email ||
-                              "mamonabdulla7@gmail.com"}
+                        <div className="demo-access__header">
+
+                          <div className="demo-access__header-icon">
+
+                            <svg
+                              width="22"
+                              height="22"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle
+                                cx="8"
+                                cy="15"
+                                r="5"
+                              />
+
+                              <path d="m11.5 11.5 9-9" />
+                              <path d="m17 6 3 3" />
+                              <path d="m14 9 3 3" />
+
+                            </svg>
+
+                          </div>
+
+                          <div className="demo-access__heading">
+
+                            <h4 className="demo-access__title">
+                              Demo Access
+                            </h4>
+
+                            <p className="demo-access__subtitle">
+                              Explore the platform using
+                              the credentials below.
+                            </p>
+
+                          </div>
+
+                          <span className="demo-access__badge">
+
+                            <span />
+
+                            {isDemoReady
+                              ? "LIVE DEMO"
+                              : "COMING SOON"}
+
                           </span>
+
                         </div>
 
-                        <div className="projects__credential-item">
-                          <span>Password</span>
+                        {/* =================================
+                            DEMO CREDENTIALS
+                        ================================= */}
+
+                        <div className="demo-access__credentials">
+
+                          {/* Email Address */}
+
+                          <div className="demo-access__field">
+
+                            <span className="demo-access__label">
+                              EMAIL ADDRESS
+                            </span>
+
+                            <div className="demo-access__value-row">
+
+                              <svg
+                                width="17"
+                                height="17"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <rect
+                                  x="3"
+                                  y="5"
+                                  width="18"
+                                  height="14"
+                                  rx="2"
+                                />
+
+                                <path d="m3 7 9 6 9-6" />
+
+                              </svg>
+
+                              <span className="demo-access__value">
+
+                                {project.demoCredentials.email ||
+                                  "Coming soon"}
+
+                              </span>
+
+                            </div>
+
+                          </div>
+
+                          {/* Password */}
+
+                          <div className="demo-access__field">
+
+                            <span className="demo-access__label">
+                              PASSWORD
+                            </span>
+
+                            {project.demoCredentials.password ? (
+
+                              <details className="demo-access__password">
+
+                                <summary className="demo-access__password-toggle">
+
+                                  <span className="demo-access__password-hidden">
+                                    ••••••••••••
+                                  </span>
+
+                                  <span className="demo-access__password-visible">
+                                    {project.demoCredentials.password}
+                                  </span>
+
+                                  <span className="demo-access__show-label">
+                                    Show
+                                  </span>
+
+                                  <span className="demo-access__hide-label">
+                                    Hide
+                                  </span>
+
+                                </summary>
+
+                              </details>
+
+                            ) : (
+
+                              <span className="demo-access__value">
+                                Coming soon
+                              </span>
+
+                            )}
+
+                          </div>
+
+                        </div>
+
+                        {/* =================================
+                            LAUNCH LIVE DEMO BUTTON
+                        ================================= */}
+
+                        {project.liveUrl ? (
+
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="demo-access__launch"
+                          >
+
+                            <span className="demo-access__launch-content">
+
+                              <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <rect
+                                  x="3"
+                                  y="4"
+                                  width="18"
+                                  height="13"
+                                  rx="2"
+                                />
+
+                                <path d="M8 21h8" />
+                                <path d="M12 17v4" />
+
+                              </svg>
+
+                              Launch Live Demo
+
+                            </span>
+
+                            <svg
+                              width="17"
+                              height="17"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 17 17 7" />
+                              <path d="M7 7h10v10" />
+
+                            </svg>
+
+                          </a>
+
+                        ) : (
+
+                          <button
+                            type="button"
+                            className="demo-access__launch demo-access__launch--disabled"
+                            disabled
+                          >
+
+                            <span className="demo-access__launch-content">
+
+                              <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <rect
+                                  x="3"
+                                  y="4"
+                                  width="18"
+                                  height="13"
+                                  rx="2"
+                                />
+
+                                <path d="M8 21h8" />
+                                <path d="M12 17v4" />
+
+                              </svg>
+
+                              Live Demo Coming Soon
+
+                            </span>
+
+                          </button>
+
+                        )}
+
+                        {/* =================================
+                            DEMO ACCESS INFORMATION
+                        ================================= */}
+
+                        <div className="demo-access__note">
+
+                          <svg
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="9"
+                            />
+
+                            <path d="M12 11v5" />
+                            <path d="M12 8h.01" />
+
+                          </svg>
+
                           <span>
-                            {project.demoCredentials.password ||
-                              "Skyhub@@@123@"}
+
+                            {isDemoReady
+                              ? "Demo access is provided for portfolio review."
+                              : "Demo access information will be updated soon."}
+
                           </span>
+
                         </div>
 
                       </div>
                     )}
 
-                    <p className="projects__note">
-                      {project.number === "02"
-                        ? "Demo access is provided for portfolio review."
-                        : "Project details and links will be updated where applicable."}
-                    </p>
+                    {/* Standard Project Note */}
+
+                    {!project.demoCredentials && (
+                      <p className="projects__note">
+                        Project details and links will
+                        be updated where applicable.
+                      </p>
+                    )}
 
                   </div>
 
                 </div>
 
-                {/* Bottom Project Information */}
+                {/* =================================
+                    BOTTOM PROJECT INFORMATION
+                ================================= */}
 
                 <div className="projects__summary">
 
                   <div className="projects__summary-item">
+
                     <h4>THE CONTEXT</h4>
+
                     <p>{project.context}</p>
+
                   </div>
 
                   <div className="projects__summary-item">
+
                     <h4>MY CONTRIBUTION</h4>
+
                     <p>{project.contribution}</p>
+
                   </div>
 
                   <div className="projects__summary-item">
+
                     <h4>FEATURES &amp; OUTCOME</h4>
+
                     <p>{project.outcome}</p>
+
                   </div>
 
                 </div>
