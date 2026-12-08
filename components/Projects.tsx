@@ -1,3 +1,4 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import ProjectGallery from "@/components/ProjectGallery";
@@ -77,8 +78,11 @@ const projects = [
 
     imageFolder: "corporate-website",
 
-    liveUrl: "",
-    githubUrl: "",
+    liveUrl:
+      "https://skyhub-website-frontend.vercel.app/",
+
+    githubUrl:
+      "https://github.com/mamonabdulla/skyhub-website-frontend",
 
     demoCredentials: null,
 
@@ -99,17 +103,23 @@ const projects = [
   {
     number: "02",
     category: "INTERNAL PLATFORM / BUSINESS SYSTEM",
-    title: "Business Management Portal",
+    title: "Student Management Portal",
 
     description:
-      "An internal business management system designed to support organized workflows, operational efficiency and centralized information.",
+      "An internal student management system designed to support organized workflows, operational efficiency and centralized information.",
 
     technologies: [
       "Next.js",
+      "Node.js",
+      "React",
       "NestJS",
       "PostgreSQL",
       "REST APIs",
       "JWT",
+      "RBAC",
+      "TypeScript",
+      "Postman APIs",
+      "TypeORM",
     ],
 
     previewBrand: "WORKSPACE",
@@ -121,6 +131,12 @@ const projects = [
       "https://skyhub-website-frontend.vercel.app/admin/login",
 
     githubUrl: "",
+
+    frontendGithubUrl:
+      "https://github.com/mamonabdulla/skyhub-website-frontend",
+
+    backendGithubUrl:
+      "https://github.com/mamonabdulla/skyhub-website-backend",
 
     demoCredentials: {
       email: "mamonabdulla7@gmail.com",
@@ -138,11 +154,54 @@ const projects = [
   },
 
   /* =======================================
-     PROJECT 03 — FULL-STACK APPLICATIONS
+     PROJECT 03 — AIR TICKETING COURSE
   ======================================= */
 
   {
     number: "03",
+    category: "WEB DEVELOPMENT / LANDING PAGE",
+
+    title: "Air Ticketing Course Landing Page",
+
+    description:
+      "A dedicated landing page for an air ticketing training course, designed to present course information through a clean, engaging and responsive user experience.",
+
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
+
+    previewBrand: "AIR TICKETING",
+    theme: "neutral",
+
+    imageFolder: "air-ticketing-course",
+
+    liveUrl:
+      "https://skyhub-air-ticketing-beta.vercel.app/",
+
+    githubUrl:
+      "https://github.com/mamonabdulla/skyhub-air-ticketing",
+
+    demoCredentials: null,
+
+    context:
+      "A course-focused landing page designed to introduce training opportunities and communicate essential course information.",
+
+    contribution:
+      "Frontend development, responsive UI implementation and landing page structure.",
+
+    outcome:
+      "A focused digital experience for presenting an air ticketing training course.",
+  },
+
+  /* =======================================
+     PROJECT 04 — FULL-STACK APPLICATIONS
+  ======================================= */
+
+  {
+    number: "04",
     category:
       "SOFTWARE ENGINEERING / FULL-STACK DEVELOPMENT",
 
@@ -157,6 +216,9 @@ const projects = [
       "Node.js",
       "NestJS",
       "PostgreSQL",
+      "TypeORM",
+      "JWT",
+      "RBAC",
     ],
 
     previewBrand: "DEVELOPMENT",
@@ -164,12 +226,8 @@ const projects = [
 
     imageFolder: "full-stack",
 
-    /* Add Full-Stack Application Links */
-
     liveUrl: "",
     githubUrl: "",
-
-    /* Add Full-Stack Demo Credentials */
 
     demoCredentials: {
       email: "",
@@ -214,7 +272,7 @@ export default function Projects() {
             className="projects__title"
             id="projects-title"
           >
-            Ideas made tangible.
+            My Corporate Projects 
           </h2>
 
           <p className="projects__subtitle">
@@ -247,9 +305,7 @@ export default function Projects() {
 
                 <div className="projects__main">
 
-                  {/* =================================
-                      LEFT SIDE — PROJECT PREVIEW
-                  ================================= */}
+                  {/* LEFT SIDE — PROJECT PREVIEW */}
 
                   <div
                     className={`projects__visual projects__visual--${project.theme}`}
@@ -260,8 +316,6 @@ export default function Projects() {
                     </p>
 
                     <div className="projects__mockup">
-
-                      {/* Browser Header */}
 
                       <div className="projects__mockup-header">
 
@@ -277,8 +331,6 @@ export default function Projects() {
 
                       </div>
 
-                      {/* Automatic Screenshot Gallery */}
-
                       <ProjectGallery
                         images={images}
                         title={project.title}
@@ -288,9 +340,7 @@ export default function Projects() {
 
                   </div>
 
-                  {/* =================================
-                      RIGHT SIDE — PROJECT INFORMATION
-                  ================================= */}
+                  {/* RIGHT SIDE — PROJECT INFORMATION */}
 
                   <div className="projects__details">
 
@@ -327,11 +377,15 @@ export default function Projects() {
 
                     </div>
 
-                    {/* Standard Project Links */}
+                    {/* STANDARD PROJECT LINKS */}
 
                     {((project.liveUrl &&
                       !project.demoCredentials) ||
-                      project.githubUrl) && (
+                      project.githubUrl ||
+                      ("frontendGithubUrl" in project &&
+                        project.frontendGithubUrl) ||
+                      ("backendGithubUrl" in project &&
+                        project.backendGithubUrl)) && (
                       <div className="projects__links">
 
                         {project.liveUrl &&
@@ -341,7 +395,7 @@ export default function Projects() {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              Live website ↗
+                              Live Demo website ↗
                             </a>
                           )}
 
@@ -355,17 +409,35 @@ export default function Projects() {
                           </a>
                         )}
 
+                        {"frontendGithubUrl" in project &&
+                          project.frontendGithubUrl && (
+                            <a
+                              href={project.frontendGithubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Frontend GitHub ↗
+                            </a>
+                          )}
+
+                        {"backendGithubUrl" in project &&
+                          project.backendGithubUrl && (
+                            <a
+                              href={project.backendGithubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Backend GitHub ↗
+                            </a>
+                          )}
+
                       </div>
                     )}
 
-                    {/* =================================
-                        PREMIUM DEMO ACCESS CARD
-                    ================================= */}
+                    {/* PREMIUM DEMO ACCESS CARD */}
 
                     {project.demoCredentials && (
                       <div className="demo-access">
-
-                        {/* Card Header */}
 
                         <div className="demo-access__header">
 
@@ -421,13 +493,9 @@ export default function Projects() {
 
                         </div>
 
-                        {/* =================================
-                            DEMO CREDENTIALS
-                        ================================= */}
+                        {/* DEMO CREDENTIALS */}
 
                         <div className="demo-access__credentials">
-
-                          {/* Email Address */}
 
                           <div className="demo-access__field">
 
@@ -470,8 +538,6 @@ export default function Projects() {
                             </div>
 
                           </div>
-
-                          {/* Password */}
 
                           <div className="demo-access__field">
 
@@ -517,9 +583,7 @@ export default function Projects() {
 
                         </div>
 
-                        {/* =================================
-                            LAUNCH LIVE DEMO BUTTON
-                        ================================= */}
+                        {/* LAUNCH LIVE DEMO */}
 
                         {project.liveUrl ? (
 
@@ -620,9 +684,7 @@ export default function Projects() {
 
                         )}
 
-                        {/* =================================
-                            DEMO ACCESS INFORMATION
-                        ================================= */}
+                        {/* DEMO ACCESS INFORMATION */}
 
                         <div className="demo-access__note">
 
@@ -661,7 +723,7 @@ export default function Projects() {
                       </div>
                     )}
 
-                    {/* Standard Project Note */}
+                    {/* STANDARD PROJECT NOTE */}
 
                     {!project.demoCredentials && (
                       <p className="projects__note">
@@ -674,9 +736,7 @@ export default function Projects() {
 
                 </div>
 
-                {/* =================================
-                    BOTTOM PROJECT INFORMATION
-                ================================= */}
+                {/* BOTTOM PROJECT INFORMATION */}
 
                 <div className="projects__summary">
 
