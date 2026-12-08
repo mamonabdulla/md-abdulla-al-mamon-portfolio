@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +11,7 @@ import type { FormEvent } from "react";
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const [status, setStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   /* =========================================
      SCROLL REVEAL ANIMATION
@@ -35,7 +37,6 @@ export default function Contact() {
       ([entry]) => {
         if (entry.isIntersecting) {
           section.classList.add("contact--visible");
-
           observer.disconnect();
         }
       },
@@ -45,7 +46,6 @@ export default function Contact() {
     );
 
     section.classList.add("contact--reveal-ready");
-
     observer.observe(section);
 
     return () => {
@@ -59,15 +59,62 @@ export default function Contact() {
   }, []);
 
   /* =========================================
-     CONTACT FORM SUBMISSION
+     CONTACT FORM SUBMISSION — BREVO API
   ========================================= */
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
-    setStatus(
-      "Message delivery is not configured yet. Please contact me directly via email."
-    );
+    if (isSending) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      topic: String(formData.get("topic") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+    };
+
+    setIsSending(true);
+    setStatus("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Unable to send your message."
+        );
+      }
+
+      setStatus(
+        "Your message has been sent successfully! Thank you for reaching out."
+      );
+
+      form.reset();
+    } catch (error) {
+      console.error("Contact Form Error:", error);
+
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : "Sorry, your message could not be sent. Please try again."
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -86,14 +133,12 @@ export default function Contact() {
         <div className="contact__content">
 
           <p className="contact__eyebrow">
-
             <span
               className="contact__eyebrow-line"
               aria-hidden="true"
             />
 
             07 / START A CONVERSATION
-
           </p>
 
           <h2
@@ -107,7 +152,6 @@ export default function Contact() {
             <span className="contact__title-accent">
               With a Conversation.
             </span>
-
           </h2>
 
           <p className="contact__description">
@@ -119,7 +163,6 @@ export default function Contact() {
           {/* Availability Indicator */}
 
           <div className="contact__availability">
-
             <span
               className="contact__availability-dot"
               aria-hidden="true"
@@ -128,7 +171,6 @@ export default function Contact() {
             <span>
               Open to opportunities & collaborations
             </span>
-
           </div>
 
           {/* =====================================
@@ -225,14 +267,12 @@ export default function Contact() {
           {/* Contact Closing Statement */}
 
           <div className="contact__closing">
-
             <span
               className="contact__closing-line"
               aria-hidden="true"
             />
 
             Ideas. Opportunities. Meaningful Connections.
-
           </div>
 
         </div>
@@ -248,7 +288,6 @@ export default function Contact() {
           <div className="contact__form-header">
 
             <div className="contact__form-icon">
-
               <svg
                 width="25"
                 height="25"
@@ -266,7 +305,6 @@ export default function Contact() {
 
                 <path d="M8 14h5" />
               </svg>
-
             </div>
 
             <div className="contact__form-heading">
@@ -415,6 +453,7 @@ export default function Contact() {
             <button
               type="submit"
               className="contact__submit"
+              disabled={isSending}
             >
 
               <span className="contact__submit-content">
@@ -435,7 +474,7 @@ export default function Contact() {
                   <path d="M22 2 11 13" />
                 </svg>
 
-                Send Message
+                {isSending ? "Sending..." : "Send Message"}
 
               </span>
 
@@ -482,8 +521,7 @@ export default function Contact() {
               </svg>
 
               <span>
-                Email delivery coming soon. You can also
-                reach me directly via Gmail.
+                Your message will be sent directly to my inbox.
               </span>
 
             </div>
