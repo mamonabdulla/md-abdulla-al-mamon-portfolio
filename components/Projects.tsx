@@ -55,53 +55,11 @@ function getProjectImages(folder: string): string[] {
 
 const projects = [
   /* =======================================
-     PROJECT 01 — CORPORATE WEBSITE
+     PROJECT 01 — STUDENT MANAGEMENT PORTAL
   ======================================= */
 
   {
     number: "01",
-    category: "WEB DEVELOPMENT / CORPORATE WEBSITE",
-    title: "Corporate Website",
-
-    description:
-      "A professional digital presence for SkyHub Aviation, connecting business information with a clean, accessible web experience.",
-
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "React",
-      "Tailwind CSS",
-    ],
-
-    previewBrand: "SKYHUB",
-    theme: "green",
-
-    imageFolder: "corporate-website",
-
-    liveUrl:
-      "https://skyhub-website-frontend.vercel.app/",
-
-    githubUrl:
-      "https://github.com/mamonabdulla/skyhub-website-frontend",
-
-    demoCredentials: null,
-
-    context:
-      "A public-facing website that represents the business.",
-
-    contribution:
-      "Website development and responsive interface implementation.",
-
-    outcome:
-      "A structured, responsive and accessible digital experience.",
-  },
-
-  /* =======================================
-     PROJECT 02 — BUSINESS MANAGEMENT PORTAL
-  ======================================= */
-
-  {
-    number: "02",
     category: "INTERNAL PLATFORM / BUSINESS SYSTEM",
     title: "Student Management Portal",
 
@@ -154,6 +112,48 @@ const projects = [
   },
 
   /* =======================================
+     PROJECT 02 — CORPORATE WEBSITE
+  ======================================= */
+
+  {
+    number: "02",
+    category: "WEB DEVELOPMENT / CORPORATE WEBSITE",
+    title: "Corporate Website",
+
+    description:
+      "A professional digital presence for SkyHub Aviation, connecting business information with a clean, accessible web experience.",
+
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+    ],
+
+    previewBrand: "SKYHUB",
+    theme: "green",
+
+    imageFolder: "corporate-website",
+
+    liveUrl:
+      "https://skyhub-website-frontend.vercel.app/",
+
+    githubUrl:
+      "https://github.com/mamonabdulla/skyhub-website-frontend",
+
+    demoCredentials: null,
+
+    context:
+      "A public-facing website that represents the business.",
+
+    contribution:
+      "Website development and responsive interface implementation.",
+
+    outcome:
+      "A structured, responsive and accessible digital experience.",
+  },
+
+  /* =======================================
      PROJECT 03 — AIR TICKETING COURSE
   ======================================= */
 
@@ -197,11 +197,54 @@ const projects = [
   },
 
   /* =======================================
-     PROJECT 04 — FULL-STACK APPLICATIONS
+     PROJECT 04 — VISA PROCESSING WEBSITE
   ======================================= */
 
   {
     number: "04",
+    category: "WEB DEVELOPMENT / CORPORATE WEBSITE",
+
+    title: "Visa Processing Course Landing Page",
+
+    description:
+      "A professional website for SkyHub Aviation's visa processing services, designed to present service information through a structured and responsive user experience.",
+
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
+
+    previewBrand: "VISA PROCESSING",
+    theme: "neutral",
+
+    imageFolder: "visa-processing",
+
+    liveUrl:
+      "https://skyhub-visa-processing-one.vercel.app/",
+
+    githubUrl:
+      "https://github.com/mamonabdulla/skyhub-visa-processing",
+
+    demoCredentials: null,
+
+    context:
+      "A dedicated website for presenting visa processing services and relevant business information.",
+
+    contribution:
+      "Frontend development, reusable component implementation and responsive UI development.",
+
+    outcome:
+      "A structured digital presence for visa processing services.",
+  },
+
+  /* =======================================
+     PROJECT 05 — FULL-STACK APPLICATIONS
+  ======================================= */
+
+  {
+    number: "05",
     category:
       "SOFTWARE ENGINEERING / FULL-STACK DEVELOPMENT",
 
@@ -272,7 +315,7 @@ export default function Projects() {
             className="projects__title"
             id="projects-title"
           >
-            My Corporate Projects 
+            My Corporate Projects
           </h2>
 
           <p className="projects__subtitle">
